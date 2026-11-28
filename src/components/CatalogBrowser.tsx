@@ -3,6 +3,7 @@ import { loadCatalog, type CatalogData } from '../lib/catalog'
 import { filterCatalog, paginateCatalog, type PriceFilter } from '../lib/filters'
 import { MlPriceContext, ProductCard } from './ProductCard'
 import { loadMlPrices, type MlPrice } from '../lib/rarePrice'
+import { loadStock, type Stock } from '../lib/stock'
 import type { ProductWithVariants, VariantWithPricing } from '../types/catalog'
 import { commercialPrices } from '../lib/pricing'
 import { productPhotoUrl } from '../lib/productPhotos'
@@ -46,7 +47,10 @@ export function CatalogBrowser({
   // 20/11: precios de Mercado Libre por SKU para el aviso «⚠ Precio raro» (si no se pueden leer, no se avisa).
   const [mlPrices, setMlPrices] = useState<Map<string, MlPrice>>(() => new Map())
   useEffect(() => { let alive = true; loadMlPrices().then((map) => { if (alive) setMlPrices(map) }).catch(() => undefined); return () => { alive = false } }, [])
-  const mlContext = useMemo(() => ({ prices: mlPrices, exchangeRate }), [mlPrices, exchangeRate])
+  // 28/11: stock de Contabilium por depósito (si no se puede leer, no se muestra).
+  const [stock, setStock] = useState<{ map: Map<string, Stock>; at: string }>(() => ({ map: new Map(), at: '' }))
+  useEffect(() => { let alive = true; loadStock().then((value) => { if (alive) setStock(value) }).catch(() => undefined); return () => { alive = false } }, [])
+  const mlContext = useMemo(() => ({ prices: mlPrices, exchangeRate, stock: stock.map, stockAt: stock.at }), [mlPrices, exchangeRate, stock])
   const [page, setPage] = useState(1)
   const [printKind, setPrintKind] = useState<'consumer' | 'wholesale'>('consumer')
   const [printLayout, setPrintLayout] = useState<'lista' | 'fotos'>('lista')

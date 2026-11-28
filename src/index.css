@@ -1312,3 +1312,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .crm-client-status { display: block; margin-top: 6px; color: var(--muted); font-size: .8rem; font-weight: 500; line-height: 1.4; }
 .crm-client-status.ok { color: #1d6b4f; }
 .link-action { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* 28/11: stock de Contabilium al lado del precio. */
+.stock-badge { display: inline-block; margin-top: 2px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.stock-badge.stock-ok { background: #e7f4ee; color: #347663; }
+.stock-badge.stock-none { background: #fbe7e3; color: #ad5140; }

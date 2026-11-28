@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from 'react'
 import { normSku, rarePriceWarning, type MlPrice } from '../lib/rarePrice'
+import { stockLabel, type Stock } from '../lib/stock'
 import type { ProductWithVariants, VariantWithPricing } from '../types/catalog'
 import { commercialPrices } from '../lib/pricing'
 import { technicalDocumentUrl } from '../lib/catalog'
@@ -10,7 +11,16 @@ import { ProductThumb } from './ProductThumb'
 type OnAdd = (variant: VariantWithPricing, product: ProductWithVariants, quantity?: number) => void
 
 // 20/11: precios de Mercado Libre por SKU y dólar del día, para avisar «⚠ Precio raro» al lado del precio.
-export const MlPriceContext = createContext<{ prices: Map<string, MlPrice>; exchangeRate: number }>({ prices: new Map(), exchangeRate: 0 })
+export const MlPriceContext = createContext<{ prices: Map<string, MlPrice>; exchangeRate: number; stock?: Map<string, Stock>; stockAt?: string }>({ prices: new Map(), exchangeRate: 0 })
+
+// 28/11: stock de Contabilium (V. Domínico y Mar del Plata) al lado del precio. Solo informa.
+function StockBadge({ sku }: { sku: string }) {
+  const { stock, stockAt } = useContext(MlPriceContext)
+  const label = stockLabel(stock?.get(normSku(sku)))
+  if (!label) return null
+  const when = stockAt ? ` · Contabilium, ${new Date(stockAt).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''
+  return <small className={`stock-badge stock-${label.tone}`} title={`Stock en Contabilium por depósito${when}`}>{label.text}</small>
+}
 
 function RarePrice({ sku, amount, currency }: { sku: string; amount?: number | null; currency?: string }) {
   const { prices, exchangeRate } = useContext(MlPriceContext)
@@ -53,7 +63,7 @@ function ResinplastRow({ product, variant, onAdd }: { product: ProductWithVarian
       <span className="catalog-family" title={product.family}>{product.family}</span>
       <span className="catalog-subfamily" title={product.subfamily || 'Sin subfamilia'}>{product.subfamily || 'Sin subfamilia'}</span>
       <div className="catalog-price resinplast-price">
-        {tierPrice ? <><strong>{formatMoney(tierPrice.amount, tierPrice.price_list.currency)}</strong><small>IVA incluido{tierCount > 1 ? ` · desde ${formatQty(tierPrice.min_quantity)}` : ''}</small><RarePrice sku={variant.sku} amount={prices.consumer?.amount} currency={prices.consumer?.price_list.currency} /></> : <em>Consultar</em>}
+        {tierPrice ? <><strong>{formatMoney(tierPrice.amount, tierPrice.price_list.currency)}</strong><small>IVA incluido{tierCount > 1 ? ` · desde ${formatQty(tierPrice.min_quantity)}` : ''}</small><RarePrice sku={variant.sku} amount={prices.consumer?.amount} currency={prices.consumer?.price_list.currency} /><StockBadge sku={variant.sku} /></> : <em>Consultar</em>}
         <div className="quantity-stepper">
           <button type="button" aria-label="Restar" onClick={() => setQuantity((current) => Math.max(0.01, Number((current - 1).toFixed(2))))}>−</button>
           <input type="number" aria-label="Cantidad" min="0.01" step="0.01" value={quantity} onChange={(event) => setQuantity(Math.max(0.01, Number(event.target.value) || 0.01))} />
@@ -70,7 +80,7 @@ function CatalogRow({ product, variant, onAdd }: { product: ProductWithVariants;
   if (product.brand === 'Resinplast') return <ResinplastRow product={product} variant={variant} onAdd={onAdd} />
   const prices = commercialPrices(variant)
   const pack = unitsPerPack(variant)
-  const priceCell = (price: typeof prices.consumer, pending: string, warn = false) => <span className="catalog-price">{price ? <><strong>{formatMoney(price.amount, price.price_list.currency)}</strong><small>IVA incluido</small>{warn && pack === 1 && <RarePrice sku={variant.sku} amount={price.amount} currency={price.price_list.currency} />}</> : <em>{pending}</em>}</span>
+  const priceCell = (price: typeof prices.consumer, pending: string, warn = false) => <span className="catalog-price">{price ? <><strong>{formatMoney(price.amount, price.price_list.currency)}</strong><small>IVA incluido</small>{warn && pack === 1 && <RarePrice sku={variant.sku} amount={price.amount} currency={price.price_list.currency} />}{warn && <StockBadge sku={variant.sku} />}</> : <em>{pending}</em>}</span>
   const openDocument = async () => {
     const document = variant.technicalDocuments?.[0]; if (!document) return
     const popup = window.open('about:blank', '_blank')
