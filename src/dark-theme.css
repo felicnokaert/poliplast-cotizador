@@ -92,6 +92,8 @@
   :root[data-theme="dark"] .nav-tabs button:hover { background: #1c1c1f; }
   :root[data-theme="dark"] .nav-tabs button span { background: #1c1c1f; }
   :root[data-theme="dark"] .sign-out-button:hover { background: #1c1c1f; }
+  :root[data-theme="dark"] .stock-badge.stock-ok { background: #26262a; }
+  :root[data-theme="dark"] .stock-badge.stock-none { background: #26262a; }
   :root[data-theme="dark"] .quote-line-main { background: #1c1c1f; }
   :root[data-theme="dark"] input:not([type='checkbox']):not([type='radio']) { background: #1c1c1f; }
   :root[data-theme="dark"] select { background: #1c1c1f; }
@@ -189,6 +191,8 @@
   :root[data-theme="dark"] .catalog-family { color: #b4b5b9; }
   :root[data-theme="dark"] .catalog-subfamily { color: #b4b5b9; }
   :root[data-theme="dark"] .crm-client-status.ok { color: #b4b5b9; }
+  :root[data-theme="dark"] .stock-badge.stock-ok { color: #b4b5b9; }
+  :root[data-theme="dark"] .stock-badge.stock-none { color: #b4b5b9; }
   :root[data-theme="dark"] .rail-actions button:not(.primary-action) { color: #e7e7e9; }
   :root[data-theme="dark"] .history-actions button:not(.primary-action) { color: #e7e7e9; }
   :root[data-theme="dark"] .admin-actions button:not(.primary-action):not(.danger-outline) { color: #e7e7e9; }
@@ -316,6 +320,8 @@
   :root:not([data-theme="light"]) .nav-tabs button:hover { background: #1c1c1f; }
   :root:not([data-theme="light"]) .nav-tabs button span { background: #1c1c1f; }
   :root:not([data-theme="light"]) .sign-out-button:hover { background: #1c1c1f; }
+  :root:not([data-theme="light"]) .stock-badge.stock-ok { background: #26262a; }
+  :root:not([data-theme="light"]) .stock-badge.stock-none { background: #26262a; }
   :root:not([data-theme="light"]) .quote-line-main { background: #1c1c1f; }
   :root:not([data-theme="light"]) input:not([type='checkbox']):not([type='radio']) { background: #1c1c1f; }
   :root:not([data-theme="light"]) select { background: #1c1c1f; }
@@ -413,6 +419,8 @@
   :root:not([data-theme="light"]) .catalog-family { color: #b4b5b9; }
   :root:not([data-theme="light"]) .catalog-subfamily { color: #b4b5b9; }
   :root:not([data-theme="light"]) .crm-client-status.ok { color: #b4b5b9; }
+  :root:not([data-theme="light"]) .stock-badge.stock-ok { color: #b4b5b9; }
+  :root:not([data-theme="light"]) .stock-badge.stock-none { color: #b4b5b9; }
   :root:not([data-theme="light"]) .rail-actions button:not(.primary-action) { color: #e7e7e9; }
   :root:not([data-theme="light"]) .history-actions button:not(.primary-action) { color: #e7e7e9; }
   :root:not([data-theme="light"]) .admin-actions button:not(.primary-action):not(.danger-outline) { color: #e7e7e9; }
