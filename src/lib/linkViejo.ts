@@ -1,11 +1,11 @@
 // Link viejo (5/12, Felipe: «desde el lunes 7/12 nadie usa los links viejos; todo adentro de Poliplast App»).
 // El cotizador SUELTO (abierto directo, sin iframe ni ?embed=1) muestra «Los presupuestos ahora están en Poliplast App»
-// y a los 5 s pasa solo a https://poli-crm.vercel.app/ (Vender → Presupuestos).
+// y a los 5 s pasa solo a https://app.grupopoliplast.com.ar/ (Vender → Presupuestos).
 // Excepción: la Administración (alta de productos y variantes, listas por CSV, SKU) todavía vive solo acá, así que
 // Felipe y Juan tocan «Necesito Administración» y el equipo lo recuerda (localStorage). También `?admin=1` o `?vieja=1`.
 // Dentro del CRM (?embed=1 en iframe) no cambia nada.
 
-export const DESTINO_POLIPLAST_APP = 'https://poli-crm.vercel.app/'
+export const DESTINO_POLIPLAST_APP = 'https://app.grupopoliplast.com.ar/'
 export const SEGUNDOS_REDIRECCION = 5
 export const CLAVE_QUEDARSE = 'cotizador-link-viejo-quedarse'
 

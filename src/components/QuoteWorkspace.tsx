@@ -467,7 +467,7 @@ export function QuoteWorkspace({ userEmail, userId, onSignOut }: { userEmail: st
           <button aria-current={activeSection === 'catalogo' ? 'page' : undefined} className={activeSection === 'catalogo' ? 'active' : ''} onClick={() => setActiveSection('catalogo')}><LayoutGrid size={18} /> Catálogo</button>
           {canAccessAdministration && <button aria-current={activeSection === 'administracion' ? 'page' : undefined} className={activeSection === 'administracion' ? 'active' : ''} onClick={() => setActiveSection('administracion')}><Settings size={18} /> Administración</button>}
           <span className="crm-nav-title">Poliplast</span>
-          <a className="crm-nav-link" href="https://poli-crm.vercel.app/" target="_blank" rel="noreferrer"><ExternalLink size={18} /> Abrir el CRM</a>
+          <a className="crm-nav-link" href="https://app.grupopoliplast.com.ar/" target="_blank" rel="noreferrer"><ExternalLink size={18} /> Abrir el CRM</a>
         </nav>
         <div className="crm-sidebar-note">
           <span className="crm-eyebrow">Sesión</span>

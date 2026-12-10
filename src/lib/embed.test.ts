@@ -4,6 +4,7 @@ import { isCrmOrigin, isEmbeddedInCrm } from './embed'
 describe('cotizador adentro del CRM', () => {
   it('solo acepta la sesión que viene del CRM', () => {
     expect(isCrmOrigin('https://poli-crm.vercel.app')).toBe(true)
+    expect(isCrmOrigin('https://app.grupopoliplast.com.ar')).toBe(true)
     expect(isCrmOrigin('https://otro-sitio.com')).toBe(false)
     expect(isCrmOrigin('https://poli-crm.vercel.app.evil.com')).toBe(false)
   })
